@@ -128,3 +128,47 @@
     @apply font-sans;
   }
 }
+
+/* Cashify Custom Theme & Utility Classes */
+.bg-cashify-teal {
+  background-color: #00B5B5;
+}
+.bg-cashify-teal-dark {
+  background-color: #009E9E;
+}
+.bg-cashify-teal-light {
+  background-color: #F0FDFB;
+}
+.bg-cashify-navy {
+  background-color: #121926;
+}
+.bg-cashify-navy-light {
+  background-color: #1E2530;
+}
+.bg-cashify-yellow {
+  background-color: #FFB800;
+}
+.text-cashify-teal {
+  color: #00B5B5;
+}
+.text-cashify-navy {
+  color: #121926;
+}
+.text-cashify-yellow {
+  color: #FFB800;
+}
+.border-cashify-teal {
+  border-color: #00B5B5;
+}
+.ring-cashify-teal {
+  --tw-ring-color: rgba(0, 181, 181, 0.3);
+}
+
+/* Hide scrollbar utility */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}

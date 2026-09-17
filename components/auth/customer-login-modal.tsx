@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Smartphone, Check, User, Sparkles, X, ShieldCheck } from "lucide-react"
+import { Smartphone, Check, Sparkles, X, ShieldCheck } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -13,24 +13,33 @@ type CustomerLoginModalProps = {
 }
 
 export function CustomerLoginModal({ isOpen, onClose }: CustomerLoginModalProps) {
-  const { quickLogin, user } = useAuth()
+  const { quickLogin } = useAuth()
   const [phone, setPhone] = useState("9876543210")
   const [otp, setOtp] = useState("123456")
   const [step, setStep] = useState<"phone" | "otp">("phone")
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
   if (!isOpen) return null
 
   function handleSendOtp(e: React.FormEvent) {
     e.preventDefault()
     if (phone.length >= 10) {
-      setStep("otp")
+      setIsSubmitting(true)
+      setTimeout(() => {
+        setIsSubmitting(false)
+        setStep("otp")
+      }, 350)
     }
   }
 
   function handleVerify(e: React.FormEvent) {
     e.preventDefault()
-    quickLogin("customer")
-    onClose()
+    setIsSubmitting(true)
+    setTimeout(() => {
+      setIsSubmitting(false)
+      quickLogin("customer")
+      onClose()
+    }, 350)
   }
 
   function handleQuickDemo() {
@@ -39,7 +48,7 @@ export function CustomerLoginModal({ isOpen, onClose }: CustomerLoginModalProps)
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
       <Card className="relative w-full max-w-sm rounded-3xl border-zinc-200 bg-white shadow-2xl overflow-hidden animate-in fade-in zoom-in-95">
         <button
           onClick={onClose}
@@ -52,10 +61,10 @@ export function CustomerLoginModal({ isOpen, onClose }: CustomerLoginModalProps)
           <div className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700 mb-2">
             <Smartphone className="size-6" />
           </div>
-          <CardTitle className="text-xl font-bold text-zinc-900">
-            {step === "phone" ? "Sign in to ReCell" : "Verify Mobile OTP"}
+          <CardTitle className="text-xl font-black text-zinc-900">
+            {step === "phone" ? "Sign in to OldPhone" : "Verify Mobile OTP"}
           </CardTitle>
-          <CardDescription className="text-xs text-zinc-500">
+          <CardDescription className="text-xs text-zinc-500 font-medium leading-relaxed">
             {step === "phone"
               ? "Access your saved pickups, live quotes, and wallet payouts."
               : `Enter the 6-digit OTP sent to +91 ${phone}`}
@@ -66,16 +75,16 @@ export function CustomerLoginModal({ isOpen, onClose }: CustomerLoginModalProps)
           {step === "phone" ? (
             <form onSubmit={handleSendOtp} className="space-y-3">
               <div>
-                <label className="block text-xs font-semibold text-zinc-700 mb-1">
+                <label className="block text-xs font-bold text-zinc-700 mb-1">
                   Mobile Number
                 </label>
                 <div className="relative">
-                  <span className="absolute left-3 top-3 text-xs font-bold text-zinc-400">+91</span>
+                  <span className="absolute left-3.5 top-3 text-xs font-bold text-zinc-400">+91</span>
                   <Input
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="10 digit number"
-                    className="pl-11 h-11 rounded-xl"
+                    className="pl-12 h-11 rounded-xl text-xs font-semibold focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                     maxLength={10}
                   />
                 </div>
@@ -83,31 +92,33 @@ export function CustomerLoginModal({ isOpen, onClose }: CustomerLoginModalProps)
 
               <Button
                 type="submit"
-                className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold h-11 rounded-xl"
+                disabled={isSubmitting}
+                className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold h-11 rounded-xl text-xs shadow-xs"
               >
-                Send Verification Code
+                {isSubmitting ? "Sending Verification Code..." : "Send Verification Code"}
               </Button>
             </form>
           ) : (
             <form onSubmit={handleVerify} className="space-y-3">
               <div>
-                <label className="block text-xs font-semibold text-zinc-700 mb-1">
+                <label className="block text-xs font-bold text-zinc-700 mb-1">
                   Enter 6-Digit OTP
                 </label>
                 <Input
                   value={otp}
                   onChange={(e) => setOtp(e.target.value)}
                   placeholder="123456"
-                  className="text-center font-mono text-lg tracking-widest h-11 rounded-xl"
+                  className="text-center font-mono text-lg tracking-widest h-11 rounded-xl focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                   maxLength={6}
                 />
               </div>
 
               <Button
                 type="submit"
-                className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold h-11 rounded-xl"
+                disabled={isSubmitting}
+                className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold h-11 rounded-xl text-xs shadow-xs flex items-center justify-center gap-1.5"
               >
-                Verify & Continue <Check className="size-4 ml-1" />
+                {isSubmitting ? "Verifying..." : <><span>Verify & Continue</span> <Check className="size-4" /></>}
               </Button>
             </form>
           )}

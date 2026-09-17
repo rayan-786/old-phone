@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowLeft, ArrowRight, CheckCircle2, ShieldCheck, Truck, Zap } from "lucide-react"
+import { ArrowLeft, ArrowRight, CheckCircle2, ShieldCheck, Truck, Zap, Award, Sparkles } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -22,49 +22,51 @@ export function EstimateStep({
   onBack,
 }: EstimateStepProps) {
   return (
-    <Card className="rounded-3xl border-zinc-200 shadow-lg overflow-hidden">
-      <CardHeader className="bg-linear-to-r from-emerald-900 to-emerald-950 text-white p-6 sm:p-8">
+    <Card className="rounded-3xl border-zinc-200 shadow-xl overflow-hidden bg-white text-zinc-900">
+      <CardHeader className="bg-gradient-to-b from-[#E6F7F7] to-white border-b border-[#00B5B5]/20 p-6 sm:p-8">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold text-emerald-300 uppercase tracking-wider">
-              Sell &gt; {model.name} &gt; Estimated Value
+            <p className="text-xs font-extrabold text-[#00B5B5] uppercase tracking-wider flex items-center gap-1">
+              <Sparkles className="size-3.5" /> Cashify Calculated Valuation
             </p>
-            <CardTitle className="text-2xl font-black mt-1">Your Estimated Offer</CardTitle>
+            <CardTitle className="text-2xl font-black mt-1 text-[#121926]">
+              Net Cash Payout Offer ({model.name})
+            </CardTitle>
           </div>
-          <Badge className="bg-emerald-400 text-black font-bold">
+          <span className="bg-[#00B5B5] text-white font-extrabold px-3 py-1 rounded-full text-xs shadow-xs">
             {quote.confidence}
-          </Badge>
+          </span>
         </div>
 
-        <div className="mt-6 flex flex-wrap items-baseline gap-4">
-          <p className="text-5xl font-extrabold tracking-tight text-white sm:text-6xl">
+        <div className="mt-5 flex flex-wrap items-baseline gap-3">
+          <p className="text-4xl font-black tracking-tight text-[#121926] sm:text-5xl">
             ₹{quote.amount.toLocaleString("en-IN")}
           </p>
-          <span className="text-xs text-emerald-200/80">
-            (Typical range: {quote.range})
+          <span className="text-xs text-zinc-500 font-bold">
+            (Guaranteed Price Range: {quote.range})
           </span>
         </div>
 
         {/* Competitor Benchmark Comparison Card */}
-        <div className="mt-6 grid grid-cols-2 gap-3 rounded-2xl bg-white/10 p-4 backdrop-blur-md text-xs sm:grid-cols-3">
+        <div className="mt-5 grid grid-cols-2 gap-3 rounded-2xl bg-white border border-zinc-200 p-4 text-xs sm:grid-cols-3 shadow-xs">
           <div>
-            <span className="text-emerald-200/70 block">Market Reference</span>
-            <span className="text-base font-bold text-white mt-0.5 block">
+            <span className="text-zinc-500 block font-medium">Market Average</span>
+            <span className="text-base font-extrabold text-[#121926] mt-0.5 block">
               ₹{marketComparison.referencePrice.toLocaleString("en-IN")}
             </span>
-            <span className="text-[10px] text-emerald-300">Avg. other platforms</span>
+            <span className="text-[10px] text-zinc-400 font-medium">Avg competitor buyback</span>
           </div>
           <div>
-            <span className="text-emerald-200/70 block">You Gain With Us</span>
-            <span className="text-base font-bold text-emerald-300 mt-0.5 block">
+            <span className="text-zinc-500 block font-medium">Extra Cash With Us</span>
+            <span className="text-base font-black text-[#00B5B5] mt-0.5 block">
               +₹{marketComparison.savings.toLocaleString("en-IN")}
             </span>
-            <span className="text-[10px] text-emerald-300">Quick pickup bonus</span>
+            <span className="text-[10px] text-[#00B5B5] font-extrabold">Instant Doorstep Bonus</span>
           </div>
           <div className="col-span-2 sm:col-span-1">
-            <span className="text-emerald-200/70 block">Payment Mode</span>
-            <span className="text-base font-bold text-white mt-0.5 block">Instant UPI / Bank</span>
-            <span className="text-[10px] text-emerald-300">At time of pickup</span>
+            <span className="text-zinc-500 block font-medium">Payout Method</span>
+            <span className="text-base font-extrabold text-[#121926] mt-0.5 block">Instant UPI / Bank</span>
+            <span className="text-[10px] text-[#00B5B5] font-extrabold">Paid before agent leaves</span>
           </div>
         </div>
       </CardHeader>
@@ -73,30 +75,30 @@ export function EstimateStep({
         {/* Live Marketplace Comparison */}
         <div>
           <div className="flex items-center justify-between mb-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-500">
-              Live Market Price Comparison
+            <h4 className="text-xs font-black uppercase tracking-wider text-zinc-500">
+              Live Competitor Rate Benchmark
             </h4>
-            <span className="text-xs text-emerald-600 font-semibold">
-              Checked 2 mins ago
+            <span className="text-xs text-[#00B5B5] font-extrabold">
+              Verified Synced Rates
             </span>
           </div>
-          <div className="divide-y rounded-2xl border border-zinc-200 bg-zinc-50/50">
+          <div className="divide-y divide-zinc-100 rounded-2xl border border-zinc-200 bg-zinc-50/50">
             {marketComparison.listings.map((item) => (
-              <div key={item.marketplace} className="flex items-center justify-between p-3.5 text-sm">
-                <span className="font-semibold text-zinc-700">{item.marketplace}</span>
+              <div key={item.marketplace} className="flex items-center justify-between p-3.5 text-xs font-semibold">
+                <span className="text-zinc-700">{item.marketplace}</span>
                 <div className="text-right">
-                  <span className="font-bold text-zinc-900">
+                  <span className="font-extrabold text-zinc-900">
                     ₹{item.price.toLocaleString("en-IN")}
                   </span>
-                  <span className="block text-[10px] text-zinc-400">{item.status}</span>
+                  <span className="block text-[10px] text-zinc-400 font-medium">{item.status}</span>
                 </div>
               </div>
             ))}
-            <div className="flex items-center justify-between p-3.5 bg-emerald-50 text-sm font-bold text-emerald-900">
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="size-4 text-emerald-600" /> ReCell Offer (Your Net Cash)
+            <div className="flex items-center justify-between p-3.5 bg-[#E6F7F7] text-xs font-extrabold text-[#121926]">
+              <span className="flex items-center gap-1.5 text-[#00B5B5]">
+                <CheckCircle2 className="size-4" /> oldphone Net Guaranteed Doorstep Cash
               </span>
-              <span className="text-base text-emerald-700 font-extrabold">
+              <span className="text-base text-[#00B5B5] font-black">
                 ₹{quote.amount.toLocaleString("en-IN")}
               </span>
             </div>
@@ -104,30 +106,30 @@ export function EstimateStep({
         </div>
 
         {/* Trust Highlights */}
-        <div className="grid grid-cols-3 gap-2 text-center text-xs font-medium text-zinc-600">
-          <div className="rounded-xl border p-3">
-            <Truck className="mx-auto size-4 text-emerald-600 mb-1" />
-            <span>Free Doorstep Pickup</span>
+        <div className="grid grid-cols-3 gap-2.5 text-center text-xs font-semibold text-zinc-700">
+          <div className="rounded-2xl border border-zinc-200 bg-[#F8FAFA] p-3">
+            <Truck className="mx-auto size-4 text-[#00B5B5] mb-1" />
+            <span className="font-bold">Free Home Pickup</span>
           </div>
-          <div className="rounded-xl border p-3">
-            <ShieldCheck className="mx-auto size-4 text-emerald-600 mb-1" />
-            <span>Safe & Secure Transfer</span>
+          <div className="rounded-2xl border border-zinc-200 bg-[#F8FAFA] p-3">
+            <ShieldCheck className="mx-auto size-4 text-[#00B5B5] mb-1" />
+            <span className="font-bold">Certified DoD Wipe</span>
           </div>
-          <div className="rounded-xl border p-3">
-            <Zap className="mx-auto size-4 text-emerald-600 mb-1" />
-            <span>No Hidden Charges</span>
+          <div className="rounded-2xl border border-zinc-200 bg-[#F8FAFA] p-3">
+            <Zap className="mx-auto size-4 text-[#00B5B5] mb-1" />
+            <span className="font-bold">Instant Payout</span>
           </div>
         </div>
 
-        <div className="flex items-center justify-between pt-4 border-t">
-          <Button variant="outline" onClick={onBack}>
-            <ArrowLeft className="mr-2 size-4" /> Back
+        <div className="flex items-center justify-between pt-4 border-t border-zinc-100">
+          <Button variant="outline" onClick={onBack} className="border-zinc-200 rounded-xl text-xs font-bold">
+            <ArrowLeft className="mr-2 size-4" /> Re-assess Condition
           </Button>
           <Button
             onClick={onContinue}
-            className="bg-emerald-600 hover:bg-emerald-500 font-bold px-8 rounded-xl shadow-md"
+            className="bg-[#00B5B5] hover:bg-[#009E9E] text-white font-extrabold px-8 h-11 rounded-xl shadow-md shadow-[#00B5B5]/20 text-xs"
           >
-            Looks Good <ArrowRight className="ml-2 size-4" />
+            Accept Valuation & Schedule Pickup <ArrowRight className="ml-2 size-4" />
           </Button>
         </div>
       </CardContent>

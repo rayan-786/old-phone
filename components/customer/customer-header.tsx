@@ -16,6 +16,7 @@ import {
   Wrench,
   LogOut,
   ShieldCheck,
+  Check,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { CustomerLoginModal } from "@/components/auth/customer-login-modal"
@@ -53,25 +54,25 @@ export function CustomerHeader({ onSearch, onSelectTrack }: CustomerHeaderProps)
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-zinc-200 bg-white/95 backdrop-blur-md shadow-xs">
-        {/* Top utility bar */}
-        <div className="border-b border-zinc-100 bg-[#f8faf8] px-4 py-1.5 text-xs text-zinc-600 hidden md:block">
+        {/* Top Cashify Utility Strip */}
+        <div className="border-b border-zinc-100 bg-[#F4F8F8] px-4 py-1.5 text-xs text-zinc-600 hidden md:block">
           <div className="mx-auto flex max-w-7xl items-center justify-between">
             <div className="flex items-center gap-6">
               {/* City selector dropdown */}
               <div className="relative">
                 <button
                   onClick={() => setCityDropdownOpen(!cityDropdownOpen)}
-                  className="flex items-center gap-1.5 font-medium text-zinc-700 hover:text-emerald-700 transition-colors"
+                  className="group flex items-center gap-1.5 font-bold text-zinc-900 hover:text-[#00B5B5] transition-all cursor-pointer"
                 >
-                  <MapPin className="size-3.5 text-emerald-600" />
+                  <MapPin className="size-3.5 text-[#00B5B5] group-hover:scale-110 group-hover:rotate-6 transition-transform" />
                   <span>{selectedCity}</span>
-                  <ChevronDown className="size-3 text-zinc-400" />
+                  <ChevronDown className="size-3 text-zinc-400 group-hover:text-[#00B5B5] transition-colors" />
                 </button>
 
                 {cityDropdownOpen && (
-                  <div className="absolute left-0 top-full mt-1.5 w-48 rounded-2xl border border-zinc-200 bg-white p-1.5 shadow-xl z-50">
-                    <p className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-                      Popular Cities
+                  <div className="absolute left-0 top-full mt-1.5 w-52 rounded-2xl border border-zinc-200 bg-white p-2 shadow-2xl z-50 animate-in fade-in zoom-in-95">
+                    <p className="px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-zinc-400">
+                      Select Your Location
                     </p>
                     {CITIES.map((city) => (
                       <button
@@ -80,107 +81,111 @@ export function CustomerHeader({ onSearch, onSelectTrack }: CustomerHeaderProps)
                           setSelectedCity(city)
                           setCityDropdownOpen(false)
                         }}
-                        className={`w-full rounded-xl px-2.5 py-1.5 text-left text-xs transition-colors ${
+                        className={`w-full rounded-xl px-2.5 py-2 text-left text-xs font-semibold flex items-center justify-between transition-colors ${
                           selectedCity === city
-                            ? "bg-emerald-50 text-emerald-800 font-bold"
+                            ? "bg-[#E6F7F7] text-[#00B5B5] font-bold"
                             : "hover:bg-zinc-50 text-zinc-700"
                         }`}
                       >
-                        {city}
+                        <span>{city}</span>
+                        {selectedCity === city && <Check className="size-3.5 text-[#00B5B5]" />}
                       </button>
                     ))}
                   </div>
                 )}
               </div>
 
-              <span className="flex items-center gap-1.5 text-[11px] text-zinc-500">
-                <ShieldCheck className="size-3.5 text-emerald-600" />
-                Certified Doorstep Evaluation & Instant Bank/UPI Transfer
+              <span className="flex items-center gap-1.5 text-[11px] text-zinc-600 font-medium">
+                <ShieldCheck className="size-3.5 text-[#00B5B5]" />
+                CPCB Authorized • Free Doorstep Inspection • Instant Bank & UPI Payout
               </span>
             </div>
 
-            <div className="flex items-center gap-4 text-[11px] font-medium text-zinc-500">
-              <span className="flex items-center gap-1">
-                <Headphones className="size-3.5 text-emerald-600" /> Helpline: 1800-RECELL-IN
+            <div className="flex items-center gap-5 text-[11px] font-semibold text-zinc-500">
+              <span className="flex items-center gap-1 text-zinc-700">
+                <Headphones className="size-3.5 text-[#00B5B5]" /> Helpline: 1800-258-7186
               </span>
               <button
                 onClick={onSelectTrack}
-                className="hover:text-emerald-700 transition-colors flex items-center gap-1"
+                className="group hover:text-[#00B5B5] transition-colors flex items-center gap-1 text-[#121926] font-bold cursor-pointer"
               >
-                <RotateCcw className="size-3" /> Track Existing Order
+                <RotateCcw className="size-3 text-[#00B5B5] group-hover:-rotate-45 transition-transform" /> Track Existing Order
               </button>
             </div>
           </div>
         </div>
 
-        {/* Main Cashify-style navigation bar */}
+        {/* Main Cashify Header Navigation Bar */}
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          {/* Logo */}
+          {/* Brand Logo */}
           <div className="flex items-center gap-3">
-            <Link href="/" className="flex items-center gap-2 group">
-              <div className="flex size-9 items-center justify-center rounded-xl bg-emerald-600 font-black text-white text-base shadow-sm group-hover:bg-emerald-500 transition-colors">
-                RC
+            <Link href="/" className="flex items-center gap-2.5 group">
+              <div className="flex size-10 items-center justify-center rounded-2xl bg-[#00B5B5] text-white shadow-md shadow-[#00B5B5]/20 group-hover:bg-[#009E9E] transition-all group-hover:scale-105 group-hover:rotate-3">
+                <Smartphone className="size-5 transition-transform group-hover:scale-110" />
               </div>
               <div className="flex flex-col">
-                <span className="font-extrabold text-xl tracking-tight text-zinc-900 leading-none">
-                  ReCell<span className="text-emerald-600">.</span>
-                </span>
-                <span className="text-[9px] font-bold text-zinc-400 uppercase tracking-widest mt-0.5">
-                  Smart Buyback
+                <div className="flex items-center gap-1">
+                  <span className="font-black text-2xl tracking-tight text-[#121926]">
+                    oldphone
+                  </span>
+                  <span className="size-2 rounded-full bg-[#00B5B5] animate-pulse" />
+                </div>
+                <span className="text-[9px] font-extrabold text-[#00B5B5] uppercase tracking-widest leading-none">
+                  Sell Phone • Get Instant Cash
                 </span>
               </div>
             </Link>
           </div>
 
           {/* Search bar in center */}
-          <div className="relative hidden md:flex flex-1 max-w-lg mx-4">
-            <Search className="absolute left-3.5 top-3 size-4 text-zinc-400" />
+          <div className="relative hidden md:flex flex-1 max-w-lg mx-4 group">
+            <Search className="absolute left-3.5 top-3 size-4 text-zinc-400 group-focus-within:text-[#00B5B5] transition-colors" />
             <input
               type="text"
               value={searchQuery}
               onChange={handleSearchChange}
-              placeholder="Search your phone to sell (e.g. iPhone 15, Redmi Note 14, S24)..."
-              className="w-full h-10 pl-10 pr-4 rounded-xl border border-zinc-200 bg-zinc-50/80 text-xs font-medium text-zinc-900 placeholder:text-zinc-400 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all outline-hidden"
+              placeholder="Search model to sell e.g. iPhone 15, Redmi Note 13, Galaxy S24..."
+              className="w-full h-10 pl-10 pr-4 rounded-xl border border-zinc-200 bg-zinc-50/80 text-xs font-semibold text-zinc-900 placeholder:text-zinc-400 focus:bg-white focus:border-[#00B5B5] focus:ring-2 focus:ring-[#00B5B5]/20 transition-all outline-none"
             />
           </div>
 
           {/* Quick Categories Navigation */}
-          <nav className="hidden lg:flex items-center gap-1 text-xs font-semibold text-zinc-700">
+          <nav className="hidden lg:flex items-center gap-1 text-xs font-bold text-zinc-700">
             <Link
               href="/"
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-emerald-700 bg-emerald-50 font-bold"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[#00B5B5] bg-[#E6F7F7] font-extrabold shadow-xs transition-all hover:scale-102"
             >
-              <Smartphone className="size-3.5" /> Sell Phone
+              <Smartphone className="size-4 text-[#00B5B5]" /> Sell Phone
             </Link>
             <button
-              onClick={() => alert("Browse Refurbished devices catalog")}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl hover:bg-zinc-100 transition-colors"
+              onClick={() => alert("Browse Refurbished smartphones & laptops")}
+              className="group flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-zinc-700 hover:bg-zinc-100 hover:text-[#00B5B5] transition-all cursor-pointer"
             >
-              <ShoppingBag className="size-3.5 text-zinc-500" /> Buy Refurbished
+              <ShoppingBag className="size-3.5 text-zinc-400 group-hover:text-[#00B5B5] group-hover:scale-110 transition-all" /> Buy Refurbished
             </button>
             <button
               onClick={() => alert("Doorstep Repair service booking")}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl hover:bg-zinc-100 transition-colors"
+              className="group flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-zinc-700 hover:bg-zinc-100 hover:text-[#00B5B5] transition-all cursor-pointer"
             >
-              <Wrench className="size-3.5 text-zinc-500" /> Repair Phone
+              <Wrench className="size-3.5 text-zinc-400 group-hover:text-[#00B5B5] group-hover:scale-110 transition-all" /> Repair Phone
             </button>
             <button
               onClick={onSelectTrack}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl hover:bg-zinc-100 transition-colors"
+              className="group flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-zinc-700 hover:bg-zinc-100 hover:text-[#00B5B5] transition-all cursor-pointer"
             >
-              <RotateCcw className="size-3.5 text-zinc-500" /> Track Order
+              <RotateCcw className="size-3.5 text-zinc-400 group-hover:text-[#00B5B5] group-hover:-rotate-45 transition-all" /> Track Order
             </button>
           </nav>
 
-          {/* User Profile / Login */}
+          {/* User Profile / Cashify Login Pill */}
           <div className="flex items-center gap-2">
             {user && role === "customer" ? (
               <div className="flex items-center gap-2">
-                <div className="flex items-center gap-1.5 rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-1.5 text-xs">
-                  <div className="size-6 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-[10px]">
+                <div className="flex items-center gap-2 rounded-xl bg-[#E6F7F7] border border-[#00B5B5]/30 px-3 py-1.5 text-xs">
+                  <div className="size-6 rounded-full bg-[#00B5B5] text-white flex items-center justify-center font-bold text-[10px]">
                     {user.name.charAt(0)}
                   </div>
-                  <span className="font-bold text-emerald-900 hidden sm:inline">{user.name}</span>
+                  <span className="font-bold text-[#121926] hidden sm:inline">{user.name}</span>
                 </div>
                 <Button
                   variant="ghost"
@@ -195,9 +200,9 @@ export function CustomerHeader({ onSearch, onSelectTrack }: CustomerHeaderProps)
             ) : (
               <Button
                 onClick={() => setLoginModalOpen(true)}
-                className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 h-9 rounded-xl text-xs shadow-xs"
+                className="group bg-[#00B5B5] hover:bg-[#009E9E] text-white font-bold px-5 h-9 rounded-xl text-xs shadow-md shadow-[#00B5B5]/20 transition-all hover:scale-102 cursor-pointer"
               >
-                <User className="size-3.5 mr-1" /> Sign In
+                <User className="size-3.5 mr-1.5 group-hover:scale-110 transition-transform" /> Login / Sign Up
               </Button>
             )}
 
@@ -206,7 +211,7 @@ export function CustomerHeader({ onSearch, onSelectTrack }: CustomerHeaderProps)
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="lg:hidden p-2 rounded-xl text-zinc-600 hover:bg-zinc-100 transition-colors"
             >
-              {mobileMenuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+              {mobileMenuOpen ? <X className="size-5 text-zinc-900" /> : <Menu className="size-5 text-zinc-900" />}
             </button>
           </div>
         </div>
@@ -219,41 +224,41 @@ export function CustomerHeader({ onSearch, onSelectTrack }: CustomerHeaderProps)
               type="text"
               value={searchQuery}
               onChange={handleSearchChange}
-              placeholder="Search phone to sell (e.g. iPhone, Redmi)..."
-              className="w-full h-10 pl-10 pr-4 rounded-xl border border-zinc-200 bg-zinc-50 text-xs text-zinc-900 placeholder:text-zinc-400 focus:bg-white focus:border-emerald-500 outline-hidden"
+              placeholder="Search phone model e.g. iPhone, Redmi..."
+              className="w-full h-10 pl-10 pr-4 rounded-xl border border-zinc-200 bg-zinc-50 text-xs text-zinc-900 placeholder:text-zinc-400 focus:bg-white focus:border-[#00B5B5] outline-none"
             />
           </div>
         </div>
 
         {/* Mobile Drawer Menu */}
         {mobileMenuOpen && (
-          <div className="border-t border-zinc-200 bg-white p-4 space-y-3 lg:hidden">
-            <div className="flex items-center justify-between pb-2 border-b">
-              <span className="text-xs font-semibold text-zinc-500 flex items-center gap-1">
-                <MapPin className="size-3.5 text-emerald-600" /> {selectedCity}
+          <div className="border-t border-zinc-200 bg-white p-4 space-y-3 lg:hidden animate-in slide-in-from-top-2">
+            <div className="flex items-center justify-between pb-2 border-b border-zinc-100">
+              <span className="text-xs font-bold text-zinc-700 flex items-center gap-1.5">
+                <MapPin className="size-3.5 text-[#00B5B5]" /> {selectedCity}
               </span>
               <button
                 onClick={() => setCityDropdownOpen(!cityDropdownOpen)}
-                className="text-xs text-emerald-700 font-bold"
+                className="text-xs text-[#00B5B5] font-extrabold"
               >
-                Change
+                Change Location
               </button>
             </div>
 
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               <Link
                 href="/"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-emerald-700 bg-emerald-50"
+                className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-bold text-[#00B5B5] bg-[#E6F7F7]"
               >
-                <Smartphone className="size-4" /> Sell Old Phone
+                <Smartphone className="size-4" /> Sell Used Phone
               </Link>
               <button
                 onClick={() => {
                   setMobileMenuOpen(false)
                   if (onSelectTrack) onSelectTrack()
                 }}
-                className="flex w-full items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-zinc-700 hover:bg-zinc-50"
+                className="flex w-full items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-zinc-700 hover:bg-zinc-50"
               >
                 <RotateCcw className="size-4 text-zinc-500" /> Track My Order
               </button>
@@ -262,9 +267,9 @@ export function CustomerHeader({ onSearch, onSelectTrack }: CustomerHeaderProps)
                   setMobileMenuOpen(false)
                   alert("Browse refurbished catalog")
                 }}
-                className="flex w-full items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-zinc-700 hover:bg-zinc-50"
+                className="flex w-full items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-zinc-700 hover:bg-zinc-50"
               >
-                <ShoppingBag className="size-4 text-zinc-500" /> Buy Refurbished
+                <ShoppingBag className="size-4 text-zinc-500" /> Buy Refurbished Phones
               </button>
             </div>
           </div>

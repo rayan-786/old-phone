@@ -62,32 +62,32 @@ export function AdminSidebar({
   ]
 
   const sidebarContent = (
-    <div className="flex h-full flex-col bg-[#071322] text-white border-r border-blue-950/40">
+    <div className="flex h-full flex-col bg-white text-zinc-900 border-r border-zinc-200 shadow-2xs">
       {/* Header */}
-      <div className="flex h-16 items-center justify-between border-b border-white/10 px-4">
+      <div className="flex h-16 items-center justify-between border-b border-zinc-100 px-4">
         {!collapsed ? (
           <div className="flex items-center gap-2.5">
-            <div className="flex size-8 items-center justify-center rounded-xl bg-blue-600 text-white font-black text-xs shadow-sm">
+            <div className="flex size-8 items-center justify-center rounded-xl bg-blue-600 text-white font-extrabold text-xs shadow-xs">
               OA
             </div>
             <div>
-              <p className="font-extrabold text-sm tracking-tight text-white leading-none">
+              <p className="font-extrabold text-sm tracking-tight text-zinc-900 leading-none">
                 Operations
               </p>
-              <p className="text-[10px] text-blue-400 font-semibold tracking-wider uppercase mt-1">
+              <p className="text-[10px] text-blue-600 font-bold tracking-wider uppercase mt-1">
                 Central Dispatch
               </p>
             </div>
           </div>
         ) : (
-          <div className="mx-auto flex size-8 items-center justify-center rounded-xl bg-blue-600 text-white font-black text-xs">
+          <div className="mx-auto flex size-8 items-center justify-center rounded-xl bg-blue-600 text-white font-extrabold text-xs shadow-xs">
             OA
           </div>
         )}
         <button
           type="button"
           onClick={onToggleCollapse}
-          className="hidden lg:flex rounded-lg p-1.5 text-zinc-400 hover:bg-white/10 hover:text-white transition-colors"
+          className="hidden lg:flex rounded-lg p-1.5 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 transition-colors"
           title="Toggle Sidebar"
         >
           {collapsed ? <ChevronRight className="size-4" /> : <ChevronLeft className="size-4" />}
@@ -95,7 +95,7 @@ export function AdminSidebar({
         <button
           type="button"
           onClick={onCloseMobile}
-          className="lg:hidden rounded-lg p-1.5 text-zinc-400 hover:bg-white/10 hover:text-white"
+          className="lg:hidden rounded-lg p-1.5 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900"
         >
           <X className="size-5" />
         </button>
@@ -104,7 +104,7 @@ export function AdminSidebar({
       {/* Navigation items */}
       <div className="flex-1 space-y-1 p-3 overflow-y-auto">
         {!collapsed && (
-          <p className="px-3 pb-2 pt-1 text-[10px] font-bold uppercase tracking-wider text-blue-400/60">
+          <p className="px-3 pb-2 pt-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
             Dispatch Station
           </p>
         )}
@@ -121,8 +121,8 @@ export function AdminSidebar({
               }}
               className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-semibold transition-all ${
                 isSelected
-                  ? "bg-blue-600 text-white shadow-md font-bold"
-                  : "text-zinc-300 hover:bg-white/10 hover:text-white"
+                  ? "bg-blue-600 text-white shadow-xs font-bold"
+                  : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900"
               }`}
               title={collapsed ? item.label : undefined}
             >
@@ -133,7 +133,7 @@ export function AdminSidebar({
                   {item.badge !== undefined && (
                     <span
                       className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                        isSelected ? "bg-white/20 text-white" : "bg-blue-950 text-blue-300 border border-blue-800/60"
+                        isSelected ? "bg-white/20 text-white" : "bg-blue-50 text-blue-800"
                       }`}
                     >
                       {item.badge}
@@ -147,37 +147,37 @@ export function AdminSidebar({
       </div>
 
       {/* Footer */}
-      <div className="border-t border-white/10 p-3 space-y-2">
+      <div className="border-t border-zinc-100 p-3 space-y-2">
         {!collapsed ? (
           <>
-            <div className="flex items-center gap-2.5 rounded-xl bg-white/5 p-2.5">
-              <div className="flex size-8 items-center justify-center rounded-lg bg-blue-500/20 text-blue-300 font-bold text-xs">
-                <Building2 className="size-4" />
+            <div className="flex items-center gap-2.5 rounded-xl bg-zinc-50 p-2.5 border border-zinc-200/60">
+              <div className="flex size-8 items-center justify-center rounded-lg bg-blue-100 text-blue-800 font-bold text-xs">
+                <Building2 className="size-4 text-blue-700" />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-xs font-bold text-white">
+                <p className="truncate text-xs font-extrabold text-zinc-900">
                   {user?.name || "Vikram Malhotra"}
                 </p>
-                <p className="truncate text-[10px] text-blue-300 font-medium">Ops Manager</p>
+                <p className="truncate text-[10px] text-blue-700 font-bold">Ops Manager</p>
               </div>
             </div>
             <button
               type="button"
               onClick={logout}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-300 px-3 py-2 text-xs font-bold transition-colors"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200/80 px-3 py-2 text-xs font-bold transition-colors"
             >
               <LogOut className="size-3.5" /> Sign Out
             </button>
           </>
         ) : (
           <div className="space-y-2">
-            <div className="mx-auto flex size-8 items-center justify-center rounded-lg bg-blue-500/20 text-blue-300 font-bold text-xs">
-              <Building2 className="size-4" />
+            <div className="mx-auto flex size-8 items-center justify-center rounded-lg bg-blue-100 text-blue-800 font-bold text-xs">
+              <Building2 className="size-4 text-blue-700" />
             </div>
             <button
               type="button"
               onClick={logout}
-              className="mx-auto flex size-8 items-center justify-center rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-300"
+              className="mx-auto flex size-8 items-center justify-center rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200/80"
               title="Sign Out"
             >
               <LogOut className="size-4" />

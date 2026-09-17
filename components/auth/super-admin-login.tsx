@@ -1,11 +1,10 @@
 "use client"
 
 import { useState } from "react"
-import { ShieldCheck, Lock, User, ArrowRight, Sparkles, KeyRound } from "lucide-react"
-import { Badge } from "@/components/ui/badge"
+import { Mail, Lock, User, Eye, EyeOff, ArrowRight, ShieldCheck, Sparkles, TrendingUp } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
+import { Checkbox } from "@/components/ui/checkbox"
 import { useAuth } from "@/lib/auth-context"
 
 type SuperAdminLoginProps = {
@@ -16,6 +15,8 @@ export function SuperAdminLogin({ onSuccess }: SuperAdminLoginProps) {
   const { login, quickLogin } = useAuth()
   const [username, setUsername] = useState("superadmin")
   const [password, setPassword] = useState("admin123")
+  const [showPassword, setShowPassword] = useState(false)
+  const [rememberMe, setRememberMe] = useState(true)
   const [error, setError] = useState("")
 
   function handleLogin(e?: React.FormEvent) {
@@ -35,88 +36,137 @@ export function SuperAdminLogin({ onSuccess }: SuperAdminLoginProps) {
   }
 
   return (
-    <div className="flex min-h-[85vh] items-center justify-center p-4 bg-radial from-emerald-950/20 via-zinc-950 to-black text-white">
-      <Card className="w-full max-w-md border-emerald-500/30 bg-zinc-900/90 text-white backdrop-blur-xl shadow-2xl shadow-emerald-950/50 rounded-3xl">
-        <CardHeader className="text-center pb-2 pt-8">
-          <div className="mx-auto mb-4 flex size-16 items-center justify-center rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 shadow-lg shadow-emerald-500/20">
-            <Lock className="size-8" />
-          </div>
-          <div className="flex items-center justify-center gap-2">
-            <Badge className="bg-emerald-500/10 text-emerald-300 border-emerald-500/30 px-3 py-0.5 text-xs">
-              Executive Root Console
-            </Badge>
-          </div>
-          <CardTitle className="text-2xl font-black tracking-tight mt-3 text-white">
-            Super Admin Sign In
-          </CardTitle>
-          <CardDescription className="text-xs text-zinc-400 mt-1">
-            Sign in to manage platform RBAC, scraper pricing engine, and franchise settlements.
-          </CardDescription>
-        </CardHeader>
-
-        <CardContent className="p-6 sm:p-8 pt-4 space-y-6">
-          {error && (
-            <div className="rounded-xl border border-red-500/40 bg-red-950/50 p-3 text-xs text-red-200 flex items-center gap-2">
-              <span className="font-bold">Error:</span> {error}
+    <div className="flex min-h-screen items-center justify-center bg-[#F8FAFA] p-4 text-[#121926] font-sans">
+      <div className="w-full max-w-md rounded-3xl border border-zinc-200 bg-white p-6 sm:p-10 shadow-2xl space-y-6">
+        {/* Top Header Strip (Expense Tracker Style) */}
+        <div className="flex items-center justify-between pb-2">
+          <div className="flex items-center gap-2.5">
+            <div className="flex size-9 items-center justify-center rounded-xl bg-[#121926] text-white shadow-xs">
+              <TrendingUp className="size-5 text-[#00B5B5]" />
             </div>
-          )}
+            <span className="font-black text-lg tracking-tight text-[#121926]">
+              Old Phone
+            </span>
+          </div>
 
-          <form onSubmit={handleLogin} className="space-y-4">
-            <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-zinc-300 flex items-center gap-1.5">
-                <User className="size-3.5 text-emerald-400" /> User ID / Username
-              </label>
+          <div className="flex items-center gap-1.5 rounded-full bg-[#E6F7F7] px-3 py-1 text-[11px] font-extrabold text-[#00B5B5] border border-[#00B5B5]/20">
+            <span className="size-2 rounded-full bg-[#00B5B5] animate-pulse" />
+            Secure SSL
+          </div>
+        </div>
+
+        {/* Welcome Back Headings */}
+        <div className="space-y-1">
+          <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#121926]">
+            Welcome back
+          </h2>
+          <p className="text-xs text-zinc-500 font-medium">
+            Enter your credentials to access your financial dashboard
+          </p>
+        </div>
+
+        {error && (
+          <div className="rounded-2xl border border-red-200 bg-red-50 p-3.5 text-xs text-red-700 flex items-center gap-2 font-medium">
+            <span className="font-extrabold">Error:</span> {error}
+          </div>
+        )}
+
+        {/* Login Form */}
+        <form onSubmit={handleLogin} className="space-y-5">
+          {/* Email / Username Field */}
+          <div className="space-y-1.5">
+            <label className="text-[10px] font-extrabold uppercase tracking-wider text-zinc-500">
+              EMAIL ADDRESS
+            </label>
+            <div className="relative">
+              <Mail className="absolute left-3.5 top-3.5 size-4 text-zinc-400" />
               <Input
+                type="text"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                placeholder="superadmin"
-                className="bg-zinc-800/80 border-zinc-700 text-white h-11 rounded-xl focus:border-emerald-500 focus:ring-emerald-500"
+                placeholder="rayan@company.com"
+                className="pl-10 h-11 rounded-xl border-zinc-200 bg-zinc-50/50 text-xs font-semibold text-[#121926] focus:bg-white focus:border-[#121926] focus:ring-2 focus:ring-[#121926]/10 outline-none"
               />
             </div>
+          </div>
 
-            <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-zinc-300 flex items-center gap-1.5">
-                <KeyRound className="size-3.5 text-emerald-400" /> Master Password
+          {/* Password Field */}
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between">
+              <label className="text-[10px] font-extrabold uppercase tracking-wider text-zinc-500">
+                PASSWORD
               </label>
+              <button
+                type="button"
+                onClick={() => alert("Password reset link sent to registered email")}
+                className="text-xs font-bold text-zinc-500 hover:text-[#121926] transition-colors"
+              >
+                Forgot password?
+              </button>
+            </div>
+            <div className="relative">
+              <Lock className="absolute left-3.5 top-3.5 size-4 text-zinc-400" />
               <Input
-                type="password"
+                type={showPassword ? "text" : "password"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="bg-zinc-800/80 border-zinc-700 text-white h-11 rounded-xl focus:border-emerald-500 focus:ring-emerald-500"
+                className="pl-10 pr-10 h-11 rounded-xl border-zinc-200 bg-zinc-50/50 text-xs font-semibold text-[#121926] focus:bg-white focus:border-[#121926] focus:ring-2 focus:ring-[#121926]/10 outline-none"
               />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3.5 top-3.5 text-zinc-400 hover:text-zinc-700 transition-colors"
+              >
+                {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+              </button>
             </div>
-
-            <Button
-              type="submit"
-              className="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-bold h-11 rounded-xl shadow-lg shadow-emerald-500/20 text-sm transition-all"
-            >
-              Sign In to Super Admin <ArrowRight className="size-4 ml-1" />
-            </Button>
-          </form>
-
-          {/* 1-Click Quick Demo Login */}
-          <div className="relative border-t border-zinc-800 pt-5">
-            <p className="text-[11px] text-center text-zinc-400 mb-3 font-medium">
-              Demo Credentials: <code className="text-emerald-400">superadmin</code> / <code className="text-emerald-400">admin123</code>
-            </p>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={handleQuickDemo}
-              className="w-full border-emerald-500/40 bg-emerald-950/40 text-emerald-300 hover:bg-emerald-900/50 hover:text-white rounded-xl h-10 text-xs font-bold transition-all flex items-center justify-center gap-2"
-            >
-              <Sparkles className="size-3.5 text-emerald-400" />
-              1-Click Quick Super Admin Login
-            </Button>
           </div>
 
-          <div className="flex items-center justify-center gap-2 text-[11px] text-zinc-500">
-            <ShieldCheck className="size-4 text-emerald-500" />
-            256-Bit Encrypted Enterprise RBAC Session
+          {/* Remember me Checkbox */}
+          <div className="flex items-center gap-2 pt-1">
+            <Checkbox
+              id="remember"
+              checked={rememberMe}
+              onCheckedChange={(val) => setRememberMe(Boolean(val))}
+              className="border-zinc-300 data-[state=checked]:bg-[#121926] data-[state=checked]:border-[#121926]"
+            />
+            <label htmlFor="remember" className="text-xs text-zinc-600 font-medium cursor-pointer">
+              Remember me on this device
+            </label>
           </div>
-        </CardContent>
-      </Card>
+
+          {/* Main Dark Charcoal Submit Button */}
+          <Button
+            type="submit"
+            className="w-full bg-[#121926] hover:bg-[#1E2530] text-white font-extrabold h-11 rounded-xl text-xs shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+          >
+            Sign in to Dashboard <ArrowRight className="size-4" />
+          </Button>
+        </form>
+
+        {/* Quick 1-Click Demo & Footer */}
+        <div className="border-t border-zinc-100 pt-5 space-y-3 text-center">
+          <p className="text-[11px] text-zinc-500 font-medium">
+            Demo Credentials: <code className="text-[#121926] font-extrabold bg-zinc-100 px-2 py-0.5 rounded">superadmin</code> / <code className="text-[#121926] font-extrabold bg-zinc-100 px-2 py-0.5 rounded">admin123</code>
+          </p>
+          <Button
+            type="button"
+            variant="outline"
+            onClick={handleQuickDemo}
+            className="w-full border-zinc-200 bg-zinc-50 text-[#121926] hover:bg-zinc-100 rounded-xl h-10 text-xs font-extrabold transition-all flex items-center justify-center gap-2"
+          >
+            <Sparkles className="size-3.5 text-[#00B5B5]" />
+            1-Click Quick Super Admin Login
+          </Button>
+        </div>
+
+        {/* Security Encryption Footer Note */}
+        <div className="flex items-center justify-center gap-1.5 text-[11px] text-zinc-400 font-medium pt-2 text-center">
+          <ShieldCheck className="size-3.5 text-zinc-400 shrink-0" />
+          <span>Protected by enterprise-grade security protocols & data encryption.</span>
+        </div>
+      </div>
     </div>
   )
 }

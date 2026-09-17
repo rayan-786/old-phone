@@ -1,12 +1,13 @@
 "use client"
 
 import { useState, useMemo, useEffect } from "react"
-import { ShieldCheck, Truck, Zap, Recycle } from "lucide-react"
+import { ShieldCheck, Truck, Zap, Recycle, Smartphone, Check } from "lucide-react"
 
 import { phoneBrands, phoneModels } from "@/lib/catalog"
 import { calculateQuote } from "@/lib/pricing"
 import { getMarketComparison } from "@/lib/market"
 import { mockLeads } from "@/lib/operations"
+import { apiClient } from "@/lib/api-client"
 import type {
   ConditionKey,
   CustomerDetails,
@@ -97,6 +98,10 @@ export function SellingFlow() {
     timeSlot: "9 AM - 12 PM",
   })
 
+  // State for backend API quote calculation & submission
+  const [apiQuote, setApiQuote] = useState<Quote | null>(null)
+  const [isApiLoading, setIsApiLoading] = useState(false)
+
   // Computed models & variant
   const selectedBrand = useMemo(
     () => phoneBrands.find((b) => b.id === selectedBrandId) || phoneBrands[0],
@@ -122,8 +127,8 @@ export function SellingFlow() {
     )
   }, [selectedModel, selectedVariantId])
 
-  // Calculated quote & competitor comparison
-  const calculatedQuote = useMemo<Quote>(() => {
+  // Local calculation fallback
+  const fallbackQuote = useMemo<Quote>(() => {
     return calculateQuote({
       variant: selectedVariant,
       conditionScores,
@@ -131,9 +136,36 @@ export function SellingFlow() {
     })
   }, [selectedVariant, conditionScores, accessories])
 
+  // Active quote used in the app (Backend API quote or local fallback)
+  const calculatedQuote = apiQuote || fallbackQuote
+
   const marketComparison = useMemo<MarketComparison>(() => {
     return getMarketComparison(selectedVariant, calculatedQuote)
   }, [selectedVariant, calculatedQuote])
+
+  // Fetch backend pricing quote when entering quote step or accessories change
+  useEffect(() => {
+    let isMounted = true
+    async function fetchBackendQuote() {
+      setIsApiLoading(true)
+      const res = await apiClient.calculateQuote({
+        variantId: selectedVariant.id,
+        conditionScores,
+        accessories,
+      })
+      if (isMounted && res) {
+        setApiQuote(res)
+      }
+      if (isMounted) setIsApiLoading(false)
+    }
+
+    if (currentStep === "quote" || currentStep === "accessories") {
+      fetchBackendQuote()
+    }
+    return () => {
+      isMounted = false
+    }
+  }, [currentStep, selectedVariant.id, conditionScores, accessories])
 
   // Active order state for tracking
   const [activeOrder, setActiveOrder] = useState<Lead>(mockLeads[0])
@@ -146,64 +178,120 @@ export function SellingFlow() {
     }
   }, [currentStep, otpTimer])
 
-  function handleCreateOrder() {
-    const newOrderId = `RC${new Date().getFullYear()}${String(Date.now()).slice(-6)}`
-    const newLead: Lead = {
-      id: `lead-${Date.now()}`,
-      orderId: newOrderId,
-      customer: customer.name || "Customer",
-      phone: customer.phone,
-      email: customer.email,
+  async function handleCreateOrder() {
+    setIsApiLoading(true)
+    const orderPayload = {
+      customer,
       device: selectedModel.name,
       brandId: selectedBrand.id,
       variant: selectedVariant.label,
       initialQuote: calculatedQuote.amount,
-      finalQuote: calculatedQuote.amount,
-      deductions: 0,
       pickupAddress: address,
       schedule,
-      vendorId: "vendor-delhi",
-      storeId: "store-del-saket",
-      status: "Dispatched",
-      receivedAt: "Just now",
-      jobType: "Selling",
       accessories,
     }
-    setActiveOrder(newLead)
+
+    const res = await apiClient.submitOrder(orderPayload)
+    setIsApiLoading(false)
+
+    if (res && res.success && res.order) {
+      setActiveOrder(res.order)
+    } else {
+      // Fallback lead creation if offline
+      const newOrderId = `RC${new Date().getFullYear()}${String(Date.now()).slice(-6)}`
+      const fallbackLead: Lead = {
+        id: `lead-${Date.now()}`,
+        orderId: newOrderId,
+        customer: customer.name || "Customer",
+        phone: customer.phone,
+        email: customer.email,
+        device: selectedModel.name,
+        brandId: selectedBrand.id,
+        variant: selectedVariant.label,
+        initialQuote: calculatedQuote.amount,
+        finalQuote: calculatedQuote.amount,
+        deductions: 0,
+        pickupAddress: address,
+        schedule,
+        vendorId: "vendor-delhi",
+        storeId: "store-del-saket",
+        status: "Dispatched",
+        receivedAt: "Just now",
+        jobType: "Selling",
+        accessories,
+      }
+      setActiveOrder(fallbackLead)
+    }
+
     setCurrentStep("confirmation")
   }
 
+  // Calculate visual active step index for Cashify Progress Indicator Bar
+  const getStepProgressIndex = () => {
+    if (currentStep === "home") return 0
+    if (["brand", "model", "variant"].includes(currentStep)) return 1
+    if (["teaser", "screen_cond", "body_cond", "accessories"].includes(currentStep)) return 2
+    if (["quote", "details", "otp"].includes(currentStep)) return 3
+    if (["address", "schedule"].includes(currentStep)) return 4
+    return 5
+  }
+
+  const stepProgressIndex = getStepProgressIndex()
+
   return (
-    <div className="mx-auto max-w-5xl px-3 py-4 sm:px-6 sm:py-8">
-      {/* Step Header Frame */}
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b pb-4">
-        <div className="flex items-center gap-2">
-          <div className="flex size-9 items-center justify-center rounded-xl bg-emerald-600 text-white font-bold text-lg shadow-sm">
-            
+    <div className="mx-auto max-w-5xl px-3 py-4 sm:px-6 sm:py-8 font-sans space-y-6">
+      {/* Cashify Step Progress Indicator Header */}
+      <div className="rounded-3xl border border-zinc-200 bg-white p-4 sm:p-5 shadow-xs space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <div className="flex size-9 items-center justify-center rounded-xl bg-[#00B5B5] text-white font-black shadow-xs">
+              <Smartphone className="size-5" />
+            </div>
+            <div>
+              <h1 className="text-lg font-black text-[#121926] sm:text-xl flex items-center gap-1.5 leading-none">
+                oldphone <span className="size-2 rounded-full bg-[#00B5B5] inline-block animate-pulse" />
+              </h1>
+              <p className="text-[11px] text-zinc-500 font-medium mt-0.5">
+                Sell Old Device • Guaranteed Highest Cash Payout
+              </p>
+            </div>
           </div>
-          <div>
-            <h1 className="text-xl font-bold tracking-tight text-zinc-900 sm:text-2xl flex items-center gap-1.5">
-              ReCell <span className="size-2 rounded-full bg-emerald-500 inline-block" />
-            </h1>
-            <p className="text-xs text-zinc-500">Sell Your Old Phone – Simple Steps, Better Value</p>
-          </div>
+
+          {/* Breadcrumb Context Pill */}
+          {currentStep !== "home" && (
+            <div className="flex items-center gap-1.5 text-xs font-extrabold bg-[#E6F7F7] text-[#00B5B5] px-3 py-1.5 rounded-xl border border-[#00B5B5]/20">
+              <span>{selectedBrand.name}</span>
+              <span>›</span>
+              <span>{selectedModel.name}</span>
+              {selectedVariant && (
+                <>
+                  <span>›</span>
+                  <span>{selectedVariant.label}</span>
+                </>
+              )}
+            </div>
+          )}
         </div>
 
-        {/* Global Value Pillars */}
-        <div className="hidden sm:flex items-center gap-4 text-xs font-medium text-zinc-600">
-          <span className="flex items-center gap-1">
-            <ShieldCheck className="size-4 text-emerald-600" /> 100% Safe & Secure
-          </span>
-          <span className="flex items-center gap-1">
-            <Truck className="size-4 text-emerald-600" /> Free Doorstep Pickup
-          </span>
-          <span className="flex items-center gap-1">
-            <Zap className="size-4 text-emerald-600" /> Instant Payment
-          </span>
-          <span className="flex items-center gap-1">
-            <Recycle className="size-4 text-emerald-600" /> Greener Tomorrow
-          </span>
-        </div>
+        {/* Visual Progress Steps Bar */}
+        {currentStep !== "home" && currentStep !== "confirmation" && currentStep !== "tracking" && (
+          <div className="pt-2">
+            <div className="grid grid-cols-4 gap-2 text-center text-[10px] font-extrabold sm:text-xs">
+              <div className={`pb-1 border-b-2 transition-all ${stepProgressIndex >= 1 ? "border-[#00B5B5] text-[#00B5B5]" : "border-zinc-200 text-zinc-400"}`}>
+                1. Select Device
+              </div>
+              <div className={`pb-1 border-b-2 transition-all ${stepProgressIndex >= 2 ? "border-[#00B5B5] text-[#00B5B5]" : "border-zinc-200 text-zinc-400"}`}>
+                2. Condition Check
+              </div>
+              <div className={`pb-1 border-b-2 transition-all ${stepProgressIndex >= 3 ? "border-[#00B5B5] text-[#00B5B5]" : "border-zinc-200 text-zinc-400"}`}>
+                3. Instant Valuation
+              </div>
+              <div className={`pb-1 border-b-2 transition-all ${stepProgressIndex >= 4 ? "border-[#00B5B5] text-[#00B5B5]" : "border-zinc-200 text-zinc-400"}`}>
+                4. Schedule Pickup
+              </div>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* SCREEN 1: HOME / SELL HERO */}

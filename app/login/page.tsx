@@ -1,8 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { ShieldAlert, Building2, Smartphone, ShieldCheck } from "lucide-react"
-import { Badge } from "@/components/ui/badge"
+import { ShieldAlert, Building2, Smartphone } from "lucide-react"
 import { SuperAdminLogin } from "@/components/auth/super-admin-login"
 import { RbacGatewayLogin } from "@/components/auth/rbac-gateway-login"
 import { CustomerLoginModal } from "@/components/auth/customer-login-modal"
@@ -14,16 +13,16 @@ export default function UniversalLoginPage() {
   const router = useRouter()
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-white pb-12">
-      {/* Tab Switcher for all portal logins */}
+    <div className="min-h-screen bg-[#f8faf9] text-zinc-900 pb-12">
+      {/* Role Tab Switcher */}
       <div className="mx-auto max-w-lg pt-6 px-4">
-        <div className="flex rounded-2xl bg-zinc-900 p-1.5 border border-zinc-800 shadow-lg">
+        <div className="flex rounded-2xl bg-white p-1.5 border border-zinc-200 shadow-xs">
           <button
             onClick={() => setActiveTab("ops-vendor")}
             className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 ${
               activeTab === "ops-vendor"
-                ? "bg-blue-600 text-white shadow-sm"
-                : "text-zinc-400 hover:text-white"
+                ? "bg-blue-600 text-white shadow-xs"
+                : "text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50"
             }`}
           >
             <Building2 className="size-3.5" />
@@ -34,8 +33,8 @@ export default function UniversalLoginPage() {
             onClick={() => setActiveTab("super-admin")}
             className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 ${
               activeTab === "super-admin"
-                ? "bg-emerald-600 text-white shadow-sm"
-                : "text-zinc-400 hover:text-white"
+                ? "bg-emerald-600 text-white shadow-xs"
+                : "text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50"
             }`}
           >
             <ShieldAlert className="size-3.5" />
@@ -49,12 +48,12 @@ export default function UniversalLoginPage() {
             }}
             className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 ${
               activeTab === "customer"
-                ? "bg-zinc-700 text-white shadow-sm"
-                : "text-zinc-400 hover:text-white"
+                ? "bg-zinc-800 text-white shadow-xs"
+                : "text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50"
             }`}
           >
             <Smartphone className="size-3.5" />
-            User / Customer (:3005)
+            Customer (:3005)
           </button>
         </div>
       </div>
@@ -63,7 +62,7 @@ export default function UniversalLoginPage() {
         {activeTab === "ops-vendor" && (
           <RbacGatewayLogin
             onSuccess={() => {
-              // Redirect handled by session
+              router.push("/admin")
             }}
           />
         )}

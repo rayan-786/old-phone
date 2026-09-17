@@ -19,7 +19,7 @@ export function PickupsTab({ leads, onSelectLeadForInspection }: PickupsTabProps
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <Badge className="bg-emerald-100 text-emerald-800 border-emerald-300 mb-1">
+          <Badge className="bg-blue-100 text-blue-800 border-blue-200 mb-1">
             Assigned Pipeline
           </Badge>
           <h1 className="text-2xl font-black text-zinc-900 tracking-tight sm:text-3xl">
@@ -37,7 +37,7 @@ export function PickupsTab({ leads, onSelectLeadForInspection }: PickupsTabProps
               onClick={() => setActiveJobType(type)}
               className={`rounded-xl px-3 py-1.5 text-xs font-bold transition-all ${
                 activeJobType === type
-                  ? "bg-emerald-600 text-white"
+                  ? "bg-blue-600 text-white"
                   : "bg-white border border-zinc-200 text-zinc-600"
               }`}
             >
@@ -58,7 +58,7 @@ export function PickupsTab({ leads, onSelectLeadForInspection }: PickupsTabProps
                   className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 hover:bg-zinc-50"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex size-9 items-center justify-center rounded-xl bg-emerald-100 text-emerald-800 font-bold">
+                    <div className="flex size-9 items-center justify-center rounded-xl bg-blue-100 text-blue-800 font-bold">
                       <Smartphone className="size-4" />
                     </div>
                     <div>
@@ -87,7 +87,7 @@ export function PickupsTab({ leads, onSelectLeadForInspection }: PickupsTabProps
                     <Button
                       size="sm"
                       onClick={() => onSelectLeadForInspection(lead.id)}
-                      className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl"
+                      className="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl"
                     >
                       Inspect Phone →
                     </Button>

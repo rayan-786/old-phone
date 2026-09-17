@@ -61,28 +61,28 @@ export function VendorSidebar({
   ]
 
   const sidebarContent = (
-    <div className="flex h-full flex-col bg-[#071f15] text-white">
+    <div className="flex h-full flex-col bg-white text-zinc-900 border-r border-zinc-200 shadow-2xs">
       {/* Brand & Store Header */}
-      <div className="flex h-16 items-center justify-between border-b border-emerald-900/60 px-4">
+      <div className="flex h-16 items-center justify-between border-b border-zinc-100 px-4">
         {!collapsed ? (
           <div className="flex items-center gap-2.5">
-            <div className="flex size-8 items-center justify-center rounded-xl bg-emerald-500 text-zinc-950 font-black text-xs shadow-md shadow-emerald-500/20">
+            <div className="flex size-8 items-center justify-center rounded-xl bg-blue-600 text-white font-extrabold text-xs shadow-xs">
               VP
             </div>
             <div className="min-w-0">
-              <p className="truncate font-extrabold text-sm tracking-tight text-white">{vendorName}</p>
-              <p className="text-[10px] text-emerald-400 font-semibold">{vendorCity} Hub</p>
+              <p className="truncate font-extrabold text-sm tracking-tight text-zinc-900">{vendorName}</p>
+              <p className="text-[10px] text-blue-700 font-bold">{vendorCity} Hub</p>
             </div>
           </div>
         ) : (
-          <div className="mx-auto flex size-8 items-center justify-center rounded-xl bg-emerald-500 text-zinc-950 font-black text-xs">
+          <div className="mx-auto flex size-8 items-center justify-center rounded-xl bg-blue-600 text-white font-extrabold text-xs shadow-xs">
             VP
           </div>
         )}
         <button
           type="button"
           onClick={onToggleCollapse}
-          className="hidden lg:flex rounded-lg p-1.5 text-zinc-400 hover:bg-emerald-900/40 hover:text-white transition-colors"
+          className="hidden lg:flex rounded-lg p-1.5 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 transition-colors"
           title="Toggle Sidebar"
         >
           {collapsed ? <ChevronRight className="size-4" /> : <ChevronLeft className="size-4" />}
@@ -91,7 +91,7 @@ export function VendorSidebar({
           <button
             type="button"
             onClick={onCloseMobile}
-            className="lg:hidden rounded-lg p-1.5 text-zinc-400 hover:bg-emerald-900/40 hover:text-white"
+            className="lg:hidden rounded-lg p-1.5 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900"
           >
             <X className="size-5" />
           </button>
@@ -101,7 +101,7 @@ export function VendorSidebar({
       {/* Navigation items */}
       <div className="flex-1 space-y-1 p-3 overflow-y-auto">
         {!collapsed && (
-          <p className="px-3 pb-2 pt-1 text-[10px] font-bold uppercase tracking-wider text-emerald-400/80">
+          <p className="px-3 pb-2 pt-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
             Hub Management
           </p>
         )}
@@ -118,8 +118,8 @@ export function VendorSidebar({
               }}
               className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-semibold transition-all ${
                 isSelected
-                  ? "bg-emerald-500 text-zinc-950 shadow-md font-bold"
-                  : "text-zinc-300 hover:bg-white/10 hover:text-white"
+                  ? "bg-blue-600 text-white shadow-xs font-bold"
+                  : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900"
               }`}
               title={collapsed ? item.label : undefined}
             >
@@ -129,8 +129,8 @@ export function VendorSidebar({
                   <span>{item.label}</span>
                   {item.badge !== undefined && (
                     <span
-                      className={`rounded-full px-1.5 py-0.2 text-[10px] ${
-                        isSelected ? "bg-zinc-950/20 text-zinc-950" : "bg-white/10 text-emerald-300"
+                      className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                        isSelected ? "bg-white/20 text-white" : "bg-blue-50 text-blue-800"
                       }`}
                     >
                       {item.badge}
@@ -144,22 +144,22 @@ export function VendorSidebar({
       </div>
 
       {/* Partner Profile & Sign Out Footer */}
-      <div className="border-t border-emerald-900/60 p-3 space-y-2">
+      <div className="border-t border-zinc-100 p-3 space-y-2">
         {!collapsed ? (
           <>
-            <div className="flex items-center gap-3 rounded-xl bg-white/5 p-2.5 border border-white/5">
-              <div className="flex size-8 items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-300 font-bold text-xs">
+            <div className="flex items-center gap-2.5 rounded-xl bg-zinc-50 p-2.5 border border-zinc-200/60">
+              <div className="flex size-8 items-center justify-center rounded-lg bg-blue-100 text-blue-800 font-bold text-xs">
                 {user?.name ? user.name.split(" ").map(n => n[0]).join("") : "VP"}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-xs font-bold text-white">{user?.name || "Partner Representative"}</p>
-                <p className="truncate text-[10px] text-zinc-400">{vendorName}</p>
+                <p className="truncate text-xs font-extrabold text-zinc-900">{user?.name || "Partner Representative"}</p>
+                <p className="truncate text-[10px] text-zinc-500 font-medium">{vendorName}</p>
               </div>
             </div>
             <button
               type="button"
               onClick={logout}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-950/60 border border-emerald-800/60 px-3 py-2 text-xs font-bold text-emerald-200 hover:bg-emerald-900 hover:text-white transition-colors"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200/80 px-3 py-2 text-xs font-bold transition-colors"
             >
               <LogOut className="size-3.5" />
               <span>Sign Out</span>
@@ -167,13 +167,13 @@ export function VendorSidebar({
           </>
         ) : (
           <div className="flex flex-col items-center gap-2">
-            <div className="flex size-8 items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-300 font-bold text-xs">
+            <div className="flex size-8 items-center justify-center rounded-lg bg-blue-100 text-blue-800 font-bold text-xs">
               {user?.name ? user.name.split(" ").map(n => n[0]).join("") : "VP"}
             </div>
             <button
               type="button"
               onClick={logout}
-              className="p-2 text-zinc-400 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+              className="p-2 text-red-700 hover:bg-red-50 rounded-lg transition-colors"
               title="Sign Out"
             >
               <LogOut className="size-4" />
@@ -188,7 +188,7 @@ export function VendorSidebar({
     <>
       {/* Desktop Fixed Sidebar */}
       <aside
-        className={`hidden lg:block fixed inset-y-0 left-0 z-40 border-r border-emerald-900/50 shadow-lg transition-all duration-300 ${
+        className={`hidden lg:block fixed inset-y-0 left-0 z-40 border-r border-zinc-200 shadow-lg transition-all duration-300 ${
           collapsed ? "w-16" : "w-64"
         }`}
       >

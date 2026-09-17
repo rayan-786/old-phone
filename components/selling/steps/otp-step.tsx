@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowLeft, Check, Smartphone } from "lucide-react"
+import { ArrowLeft, Check, ShieldCheck, Smartphone } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -25,16 +25,16 @@ export function OtpStep({
   onBack,
 }: OtpStepProps) {
   return (
-    <Card className="rounded-3xl border-zinc-200 shadow-sm text-center p-6 sm:p-10">
+    <Card className="rounded-3xl border border-zinc-200 shadow-xl bg-white text-center p-6 sm:p-10">
       <div className="mx-auto max-w-sm space-y-6">
-        <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700">
-          <Smartphone className="size-7" />
+        <div className="mx-auto flex size-16 items-center justify-center rounded-2xl bg-[#E6F7F7] text-[#00B5B5] shadow-xs">
+          <Smartphone className="size-8" />
         </div>
 
         <div>
-          <h3 className="text-xl font-bold text-zinc-900">Enter the 6-digit OTP</h3>
-          <p className="text-xs text-zinc-500 mt-1">
-            We have sent the OTP to <strong>+91 {phone || "98765 43210"}</strong>
+          <h3 className="text-xl font-black text-[#121926]">Verify Mobile OTP</h3>
+          <p className="text-xs text-zinc-500 font-medium mt-1">
+            Enter 6-digit code sent via SMS to <strong>+91 {phone || "98765 43210"}</strong>
           </p>
         </div>
 
@@ -48,23 +48,23 @@ export function OtpStep({
                 const val = e.target.value.slice(-1)
                 onChangeOtpDigit(index, val)
               }}
-              className="size-11 sm:size-12 rounded-xl text-center text-lg font-bold p-0 border-zinc-300 focus:border-emerald-500 focus:ring-emerald-500"
+              className="size-11 sm:size-12 rounded-2xl text-center text-lg font-black p-0 border-zinc-200 bg-zinc-50 text-[#121926] focus:border-[#00B5B5] focus:bg-white focus:ring-2 focus:ring-[#00B5B5]/20"
               maxLength={1}
             />
           ))}
         </div>
 
-        <p className="text-xs text-zinc-500">
-          Didn&apos;t receive OTP?{" "}
+        <p className="text-xs text-zinc-500 font-medium">
+          Didn&apos;t receive SMS?{" "}
           {otpTimer > 0 ? (
-            <span className="font-semibold text-emerald-600">
+            <span className="font-extrabold text-[#00B5B5]">
               Resend in 00:{otpTimer < 10 ? `0${otpTimer}` : otpTimer}
             </span>
           ) : (
             <button
               type="button"
               onClick={onResendOtp}
-              className="font-bold text-emerald-600 hover:underline"
+              className="font-extrabold text-[#00B5B5] hover:underline"
             >
               Resend OTP Now
             </button>
@@ -72,14 +72,14 @@ export function OtpStep({
         </p>
 
         <div className="flex items-center justify-center gap-3 pt-2">
-          <Button variant="outline" onClick={onBack}>
-            <ArrowLeft className="mr-2 size-4" /> Back
+          <Button variant="outline" onClick={onBack} className="border-zinc-200 text-xs font-bold rounded-xl">
+            <ArrowLeft className="mr-2 size-4" /> Change Number
           </Button>
           <Button
             onClick={onVerify}
-            className="bg-emerald-600 hover:bg-emerald-500 font-bold px-8 rounded-xl"
+            className="bg-[#00B5B5] hover:bg-[#009E9E] text-white font-extrabold px-8 h-11 rounded-xl text-xs shadow-md shadow-[#00B5B5]/20"
           >
-            Verify OTP <Check className="ml-2 size-4" />
+            Verify & Proceed <Check className="ml-2 size-4" />
           </Button>
         </div>
       </div>

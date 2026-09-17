@@ -184,7 +184,7 @@ export function VendorDashboard({
             </button>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-semibold text-emerald-700 uppercase tracking-wider">
+                <span className="text-xs font-semibold text-blue-700 uppercase tracking-wider">
                   Vendor Partner Hub
                 </span>
                 <span className="text-zinc-300">/</span>
@@ -201,13 +201,13 @@ export function VendorDashboard({
           </div>
 
           <div className="flex items-center gap-4">
-            <div className="hidden sm:flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200/80 px-3 py-1 text-xs text-emerald-800 font-medium">
-              <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
+            <div className="hidden sm:flex items-center gap-2 rounded-full bg-blue-50 border border-blue-200 px-3 py-1 text-xs text-blue-800 font-medium">
+              <span className="size-2 rounded-full bg-blue-600 animate-pulse" />
               <span>{vendor.name} · {vendor.city} Hub</span>
             </div>
 
             <div className="flex items-center gap-2 pl-2 border-l border-zinc-200">
-              <div className="size-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-xs shadow-xs">
+              <div className="size-8 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-xs shadow-xs">
                 {user?.name ? user.name.split(" ").map(n => n[0]).join("") : "VP"}
               </div>
               <div className="hidden sm:block text-left">

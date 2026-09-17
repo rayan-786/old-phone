@@ -1,3 +1,12 @@
+export type DeviceCategory = {
+  id: string
+  name: string
+  iconName: string
+  description: string
+  popularBrands: PhoneBrand[]
+  conditionQuestions?: ConditionQuestion[]
+}
+
 export type PhoneBrand = {
   id: string
   name: string
@@ -5,6 +14,7 @@ export type PhoneBrand = {
   tone: string
   logo?: string
   description: string
+  categoryId?: string
 }
 
 export type PhoneVariant = {
